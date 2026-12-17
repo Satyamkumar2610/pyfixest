@@ -62,6 +62,11 @@ fit3 = pf.feols("Y ~ X1 + X2 | f1", data = df)
 
 ### Bug Fixes
 
+- `center()` and `scale()` in formulas now ignore missing values when they
+  compute the mean and the standard deviation, as R's `scale()` does, so only
+  the rows where the variable is missing leave the estimation sample. Before,
+  one missing value turned the whole transformed column into missing values
+  and the fit failed with an empty estimation sample (#1790).
 - `quantreg()` now raises a `ValueError` when the residuals have no spread to
   estimate a density from, as with a constant outcome. Before, the `"iid"`,
   `"hetero"` and `"CRV1"` standard errors were NaN.
